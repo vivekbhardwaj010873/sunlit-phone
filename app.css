@@ -1,0 +1,44 @@
+/* The Sunlit Path on the phone: Misty dawn (owner's choice, 23.12.2026). Fonts bundled (OFL). */
+@font-face{font-family:Inter;src:url(fonts/Inter-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Marcellus;src:url(fonts/Marcellus-latin.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Marcellus SC";src:url(fonts/MarcellusSC-latin.woff2) format("woff2");font-display:swap}
+:root{color-scheme:dark;--bg:#0F1C1A;--panel:#17302B;--line:#2B4A43;--ink:#E8EFEA;--muted:#B3C7BE;--gold:#E2CB8A;--ok:#9FD8B4;--warn:#F0B59A;
+  --serif:Marcellus,Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 var(--sans);-webkit-text-size-adjust:100%}
+body{min-height:100vh;padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+.top{padding:calc(14px + env(safe-area-inset-top)) 20px 6px}
+.top h1{margin:0;font:400 20px/1.2 "Marcellus SC",var(--serif);letter-spacing:.03em;color:var(--gold)}
+main{padding:8px 20px 24px;max-width:680px;margin:0 auto;outline:none}
+h2{font:400 24px/1.25 var(--serif);margin:12px 0 4px}
+h3{font:400 19px/1.3 var(--serif);margin:18px 0 6px}
+p{margin:8px 0}
+.date{color:var(--muted);font-size:15px;margin:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0}
+.passage{font:400 20px/1.55 var(--serif);white-space:pre-line}
+.ref{color:var(--muted);font-size:14px}
+.cite{color:var(--gold);font-size:14px;margin-top:10px}
+.note{color:var(--muted);font-size:14px;border-left:3px solid var(--line);padding-left:10px}
+.ok{color:var(--ok)}.warn{color:var(--warn)}
+.darshan{border-color:var(--gold)}
+button,.button{font:400 16px var(--sans);border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:11px 16px;min-height:44px;cursor:pointer}
+button.primary{background:#F2F5EE;color:#0F1C1A;border-color:#F2F5EE}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+input[type=password],input[type=search]{width:100%;font:400 17px var(--sans);padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+label{display:block;margin:12px 0 4px;color:var(--muted);font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+ul.plain{list-style:none;padding:0;margin:0}
+ul.plain li{padding:12px 0;border-top:1px solid var(--line)}
+ul.plain li:first-child{border-top:0}
+.when{color:var(--gold);font-size:15px;display:block}
+a{color:var(--gold)}
+a.item{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--ink);text-decoration:none;min-height:44px}
+a.item span.go{color:var(--gold);font-size:14px;white-space:nowrap}
+details{border-top:1px solid var(--line);padding:10px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;list-style:none;min-height:44px;display:flex;flex-direction:column;justify-content:center}
+summary::-webkit-details-marker{display:none}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--bg);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:4px}
+.tabs button{flex:1;border:0;background:none;color:var(--muted);font-size:14px;padding:10px 2px;min-height:48px;border-radius:10px}
+.tabs button[aria-current=page]{background:var(--panel);color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){main{animation:in .25s ease-out}@keyframes in{from{opacity:.4}to{opacity:1}}}
