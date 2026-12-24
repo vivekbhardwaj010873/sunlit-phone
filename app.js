@@ -152,7 +152,7 @@ const PAGES = {
       el("p", {class: "note"}, "Your journal and writing stay on your laptop."));
   },
   settings() {
-    const file = el("input", {type: "file", accept: ".sunlit,text/plain,application/octet-stream", id: "pf"});
+    const file = el("input", {type: "file", id: "pf"});  // no accept list: iPhone greys out files with an unknown ending
     const pass = el("input", {type: "password", id: "pp", autocomplete: "current-password"});
     const out = el("div", {"aria-live": "polite"});
     async function open() {
@@ -183,7 +183,7 @@ const PAGES = {
         el("div", {class: "row"}, el("button", {onclick: forget}, "Remove from this phone"))) : null,
       el("section", {class: "card"}, el("h3", {}, "About"),
         el("p", {class: "ref"}, "Passages are Sri Aurobindo's and the Mother's own words, with references. The daily rhythm is your commitments and Gita Mata's guidance, marked as hers. This page sends nothing anywhere. On iPhone, a home-screen app that is not opened for a long time may lose its stored file; if that happens, open the file again here."),
-        el("p", {class: "ref"}, "Version 1.11.0")));
+        el("p", {class: "ref"}, "Version 1.11.1")));
   },
 };
 function daysBetween(a, b) { return Math.round((new Date(b + "T00:00:00") - new Date(a + "T00:00:00")) / 86400000); }
