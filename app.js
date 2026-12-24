@@ -82,6 +82,7 @@ function passageCard(p) {
   return el("section", {class: "card"},
     el("p", {class: "passage"}, p.text),
     el("p", {class: "cite"}, p.citation),
+    el("div", {class: "row"}, el("button", {type: "button", onclick: () => PLAYER.listen(p.text, p.citation)}, "▶ Listen")),
     p.from_pdf ? el("p", {class: "ref"}, "Read from a PDF copy, so a word may differ a little from the book.") : null);
 }
 function needFile() {
@@ -130,10 +131,14 @@ const PAGES = {
     if (!DATA) return show(needFile());
     const lists = DATA.playlists || [];
     show(el("h2", {}, "Listen and watch"),
-      el("p", {class: "ref"}, "Each one opens in YouTube or your browser. Files kept on the laptop cannot play here. Sound may stop when the phone locks."),
+      el("p", {class: "ref"}, "Play uses the player at the foot of the page: pause, stop, back, forward, next and close. Open plays it in YouTube instead. Files kept on the laptop cannot play here, and sound may stop when the phone locks."),
       lists.length ? lists.map(pl => el("section", {class: "card"}, el("h3", {}, pl.name),
-        el("ul", {class: "plain"}, pl.items.map(it => el("li", {}, el("a", {class: "item", href: it.url, target: "_blank", rel: "noopener noreferrer"},
-          el("span", {}, it.title), el("span", {class: "go"}, "Open"))))))) :
+        el("div", {class: "row"}, el("button", {class: "primary", type: "button", onclick: () => PLAYER.playList(pl.items, 0)}, "▶ Play all")),
+        el("ul", {class: "plain"}, pl.items.map((it, i) => el("li", {class: "item"},
+          el("span", {class: "ititle"}, it.title),
+          el("span", {class: "iact"},
+            el("button", {type: "button", onclick: () => PLAYER.playList(pl.items, i)}, "▶ Play"),
+            el("a", {class: "go", href: it.url, target: "_blank", rel: "noopener noreferrer"}, "Open"))))))) :
         el("section", {class: "card"}, el("p", {}, "No playlists with web links yet. Add YouTube links to a playlist on the laptop, then make a new phone file.")));
   },
   path() {
@@ -183,7 +188,7 @@ const PAGES = {
         el("div", {class: "row"}, el("button", {onclick: forget}, "Remove from this phone"))) : null,
       el("section", {class: "card"}, el("h3", {}, "About"),
         el("p", {class: "ref"}, "Passages are Sri Aurobindo's and the Mother's own words, with references. The daily rhythm is your commitments and Gita Mata's guidance, marked as hers. This page sends nothing anywhere. On iPhone, a home-screen app that is not opened for a long time may lose its stored file; if that happens, open the file again here."),
-        el("p", {class: "ref"}, "Version 1.11.1")));
+        el("p", {class: "ref"}, "Version 1.11.3")));
   },
 };
 function daysBetween(a, b) { return Math.round((new Date(b + "T00:00:00") - new Date(a + "T00:00:00")) / 86400000); }

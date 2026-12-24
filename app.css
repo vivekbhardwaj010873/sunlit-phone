@@ -42,3 +42,24 @@ summary::-webkit-details-marker{display:none}
 .tabs button{flex:1;border:0;background:none;color:var(--muted);font-size:14px;padding:10px 2px;min-height:48px;border-radius:10px}
 .tabs button[aria-current=page]{background:var(--panel);color:var(--ink)}
 @media (prefers-reduced-motion:no-preference){main{animation:in .25s ease-out}@keyframes in{from{opacity:.4}to{opacity:1}}}
+
+/* 1.11.3: the player, above the tabs */
+.pbar{position:fixed;left:0;right:0;bottom:calc(60px + env(safe-area-inset-bottom));background:#17302B;border-top:1px solid var(--line);padding:8px 12px 10px;z-index:5}
+.pbar[hidden]{display:none}
+.pvid{width:100%;aspect-ratio:16/9;max-height:34vh;margin:0 auto 6px;border-radius:10px;overflow:hidden;background:#000}
+.pvid[hidden]{display:none}
+.pvid iframe,.pvid video{width:100%;height:100%;border:0;display:block}
+.pinfo{display:flex;flex-direction:column;margin-bottom:4px}
+.ptitle{font-size:15px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pnote{font-size:12px;color:var(--muted)}
+.pctl2{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.pb{min-width:44px;min-height:44px;padding:6px 10px;font-size:15px}
+.pline{display:flex;align-items:center;gap:8px;margin:4px 0}
+.pseek{flex:1;accent-color:#D9C07A;min-height:32px}
+.ptime{font-size:12px;color:var(--muted);white-space:nowrap}
+.pbar.small .pvid{max-height:90px;width:160px;margin:0 0 6px}
+.pbar.small .pline{display:none}
+li.item{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ititle{flex:1}
+.iact{display:flex;gap:8px;align-items:center}
+a.go{font-size:14px}
